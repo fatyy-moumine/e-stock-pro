@@ -1,9 +1,9 @@
 <?php
-
+#echapper en sortir (XSS)
 function e(?string $val): string {
     return htmlspecialchars($val ?? '', ENT_QUOTES, 'UTF-8');
 }
-
+#classe ConnexionBDD (PDO)
 class ConnexionBDD {
     private PDO $pdo;
 
@@ -14,7 +14,7 @@ class ConnexionBDD {
                 'root',
                 '',
                 [
-                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,  //   levées les erreurs en PDOException 
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                     PDO::ATTR_EMULATE_PREPARES   => false,
                 ]
