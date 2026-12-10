@@ -1,0 +1,47 @@
+<h2>Ajouter un produit</h2>
+
+<?php if (!empty($erreurs['global'])): ?>
+    <div class="erreur"><?php echo htmlspecialchars($erreurs['global']); ?></div>
+<?php endif; ?>
+
+<form method="POST" action="index.php?route=produit/ajouter" style="max-width: 480px; background: #fff; padding: 20px; border-radius: 6px;">
+    <div style="margin-bottom: 12px;">
+        <label for="libelle" style="display: block; margin-bottom: 4px;">Libellé</label>
+        <input type="text" id="libelle" name="libelle" value="<?php echo htmlspecialchars($ancien['libelle'] ?? ''); ?>" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        <?php if (!empty($erreurs['libelle'])): ?>
+            <div class="erreur" style="margin-top: 4px;"><?php echo htmlspecialchars($erreurs['libelle']); ?></div>
+        <?php endif; ?>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        <label for="prix" style="display: block; margin-bottom: 4px;">Prix unitaire</label>
+        <input type="number" step="0.01" id="prix" name="prix" value="<?php echo htmlspecialchars($ancien['prix'] ?? ''); ?>" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        <?php if (!empty($erreurs['prix'])): ?>
+            <div class="erreur" style="margin-top: 4px;"><?php echo htmlspecialchars($erreurs['prix']); ?></div>
+        <?php endif; ?>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        <label for="quantite" style="display: block; margin-bottom: 4px;">Quantité initiale</label>
+        <input type="number" id="quantite" name="quantite" value="<?php echo htmlspecialchars($ancien['quantite'] ?? ''); ?>" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        <?php if (!empty($erreurs['quantite'])): ?>
+            <div class="erreur" style="margin-top: 4px;"><?php echo htmlspecialchars($erreurs['quantite']); ?></div>
+        <?php endif; ?>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+        <label for="seuil_alerte" style="display: block; margin-bottom: 4px;">Seuil d'alerte</label>
+        <input type="number" id="seuil_alerte" name="seuil_alerte" value="<?php echo htmlspecialchars($ancien['seuil_alerte'] ?? '5'); ?>" style="width: 100%; padding: 8px; box-sizing: border-box;">
+        <?php if (!empty($erreurs['seuil_alerte'])): ?>
+            <div class="erreur" style="margin-top: 4px;"><?php echo htmlspecialchars($erreurs['seuil_alerte']); ?></div>
+        <?php endif; ?>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+        <label for="categorie" style="display: block; margin-bottom: 4px;">Catégorie</label>
+        <input type="text" id="categorie" name="categorie" placeholder="Ex: Informatique" value="<?php echo htmlspecialchars($ancien['categorie'] ?? ''); ?>" style="width: 100%; padding: 8px; box-sizing: border-box;">
+    </div>
+
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="index.php?route=produit/index" class="btn btn-secondary">Annuler</a>
+</form>
