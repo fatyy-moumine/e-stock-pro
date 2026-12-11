@@ -1,26 +1,40 @@
 :root {
-    --bg-page: #f1f5f9;
+    --bg-page: #fdf7f8;
     --bg-surface: #ffffff;
-    --bg-subtle: #f8fafc;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --danger: #dc2626;
-    --danger-hover: #b91c1c;
-    --secondary: #475569;
-    --secondary-hover: #334155;
+    --bg-subtle: #faf1f3;
+    --text-main: #2b0a12;
+    --text-muted: #6e4750;
+    --border-color: #ecd4da;
+
+    --primary: #8E2B44;
+    --primary-hover: #6D1D32;
+    --primary-soft: #F7D6DC;
+    --primary-soft-text: #4B0F1E;
+    --nav-start: #4B0F1E;
+    --nav-end: #8E2B44;
+
+    --danger: #B23C59;
+    --danger-hover: #8E2B44;
+    --secondary: #6e4750;
+    --secondary-hover: #4B0F1E;
+
     --success-bg: #dcfce7;
     --success-text: #15803d;
-    --alert-row: #fffbeb;
-    --alert-border: #f59e0b;
-    --alert-bg: #fee2e2;
-    --alert-text: #b91c1c;
+    --alert-row: #fff1f2;
+    --alert-border: #CC5671;
+    --alert-bg: #ffe4e6;
+    --alert-text: #6D1D32;
+
     --radius-sm: 8px;
     --radius-md: 12px;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-sm: 0 1px 3px rgba(75, 15, 30, 0.06);
+    --shadow-md: 0 8px 24px rgba(75, 15, 30, 0.08);
+
+    --stock-row: #fff4e5;
+    --stock-row-hover: #ffe8cc;
+    --stock-border: #f97316;
+    --stock-badge-bg: #c2410c;
+    --stock-badge-text: #ffffff;
 }
 
 * {
@@ -37,7 +51,7 @@ body {
 
 
 .navbar {
-    background: linear-gradient(135deg, #061c4b 0%, #1e293b 100%);
+    background: linear-gradient(135deg, var(--nav-start) 0%,var(--nav-end) 100%);
     color: #ffffff;
     padding: 14px 28px;
     display: flex;
@@ -142,7 +156,7 @@ input:focus,
 select:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(142, 43, 68, 0.16);
 }
 
 /* Tableau catalogue */
@@ -188,12 +202,16 @@ tbody tr:last-child td {
 
 /* Alerte stock faible */
 .alerte-ligne {
-    background-color: var(--alert-row);
+    background-color:var(--stock-row);
     border-left: 4px solid var(--alert-border);
 }
 
+.alerte-ligne td:first-child {
+    border-left: 4px solid var(--stock-border);
+}
+
 .alerte-ligne:hover {
-    background-color: #fef3c7;
+    background-color: var(--stock-row-hover);
 }
 
 .badge-alerte,
@@ -207,8 +225,8 @@ tbody tr:last-child td {
 }
 
 .badge-alerte {
-    background-color: var(--alert-bg);
-    color: var(--alert-text);
+    background-color:var(--stock-badge-bg);
+    color: var(--stock-badge-text);
 }
 
 .badge-ok {
@@ -340,8 +358,8 @@ body.login-page {
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: var(--primary);
-    background: #eff6ff;
+    color: var(--primary-soft-text) ;
+    background: var(--primary-soft);
     padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
@@ -414,4 +432,21 @@ body.login-page {
 
 .login-card button:active {
     transform: scale(0.99);
+}
+/* Centrer le formulaire au milieu de la page */
+.form-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form.form-card {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    padding: 24px 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
 }

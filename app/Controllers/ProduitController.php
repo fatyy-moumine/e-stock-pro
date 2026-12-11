@@ -39,6 +39,9 @@ class ProduitController extends Controller
     {
         $this->requireRole('ADMIN');
 
+        $manager = $this->getManager();
+        $categories = $manager->getAllCategories();
+
         $erreurs = [];
         $ancien = [
             'libelle'      => '',
@@ -110,6 +113,8 @@ class ProduitController extends Controller
         if ($produitExistant === null) {
             $this->redirect('index.php?route=produit/index');
         }
+
+        $categories = $manager->getAllCategories();
 
         $erreurs = [];
         $donneesForm = [

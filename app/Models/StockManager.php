@@ -254,5 +254,11 @@ class StockManager
         fclose($fichier);
         return true;
     }
+
+    public function getAllCategories(): array
+{
+    $stmt = $this->pdo->query("SELECT id, libelle FROM categories ORDER BY libelle ASC");
+    return $stmt->fetchAll();
+}
 }
 
