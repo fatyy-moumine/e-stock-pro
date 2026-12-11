@@ -206,59 +206,40 @@ class StockManager
             return false;
         }
     }
-    public function exporterStockCSV($cheminFichier = 'php://output')
-    {
-        $produits = $this->getAllProduits();
+    public function exporterStockCSV(string $filename): void {
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
 
-        $fichier = fopen($cheminFichier, 'w');
-        if ($fichier === false) {
-            return false;
+        $sortie = fopen('php://output', 'w');
+
+        fprintf($sortie, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+        fputcsv($sortie, ['ID', 'Libelle', 'Prix', 'Quantite', 'Statut', 'Categorie'], ';');
+
+        foreach ($this->getAllProduits() as $p) {
+            $statut = 'EN STOCK';
+            if ($p->estEnAlerte()) {
+                $statut = 'ALERTE STOCK';
+            }
+            fputcsv($sortie, [
+                $p->getId(),
+                $p->getLibelle(),
+                $p->getPrix(),
+                $p->getQuantite(),
+                $statut,
+                $p->getCategorie()
+            ], ';');
         }
 
-        
-        fprintf($fichier, chr(0xEF) . chr(0xBB) . chr(0xBF));
-
-        $entetes = [
-            'ID',
-            'Libellé',
-            'Catégorie',
-            'Prix unitaire',
-            'Quantité',
-            'Seuil d\'alerte',
-            'Valeur stock',
-            'Statut'
-        ];
-        fputcsv($fichier, $entetes, ';');
-
-        foreach ($produits as $produit) {
-            $quantite = $produit->getQuantite();
-            $seuil = $produit->getSeuilAlerte();
-            $prix = $produit->getPrix();
-            $valeurStock = $quantite * $prix;
-            $statut = ($quantite <= $seuil) ? 'ALERTE STOCK' : 'EN STOCK';
-
-            $ligne = [
-                $produit->getId(),
-                $produit->getLibelle(),
-                $produit->getCategorie(),
-                $prix,
-                $quantite,
-                $seuil,
-                $valeurStock,
-                $statut
-            ];
-
-            fputcsv($fichier, $ligne, ';');
-        }
-
-        fclose($fichier);
-        return true;
+        fclose($sortie);
     }
-
-    public function getAllCategories(): array
-{
-    $stmt = $this->pdo->query("SELECT id, libelle FROM categories ORDER BY libelle ASC");
-    return $stmt->fetchAll();
+    
+   
+    public function getAllCategories(): array {
+        $stmt = $this->pdo->query('SELECT * FROM categories');
+        return $stmt->fetchAll();
+    }
 }
-}
 
+    
+  

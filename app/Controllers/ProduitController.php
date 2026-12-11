@@ -95,6 +95,7 @@ class ProduitController extends Controller
         $this->render('produits/ajouter', [
             'erreurs' => $erreurs,
             'ancien'  => $ancien,
+            'categories' => $categories,
             'user'    => $_SESSION['user']
         ]);
     }
@@ -170,6 +171,7 @@ class ProduitController extends Controller
         $this->render('produits/modifier', [
             'erreurs'     => $erreurs,
             'donneesForm' => $donneesForm,
+            'categories'  => $categories,
             'user'        => $_SESSION['user']
         ]);
     }

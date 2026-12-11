@@ -15,10 +15,7 @@ class ExportController extends Controller
         $pdo = $connexion->getPdo();
         $manager = new StockManager($pdo);
 
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="inventaire_stock.csv"');
-
-        $manager->exporterStockCSV('php://output');
+        $manager->exporterStockCSV('inventaire_' . date('Y-m-d') . '.csv');  
         exit;
     }
 }
